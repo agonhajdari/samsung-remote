@@ -30,7 +30,7 @@ function App() {
           />
 
           <RemotePad
-            disabled={!remote.status.connected || remote.busy}
+            disabled={!remote.status.connected}
             onSendKey={remote.sendKey}
             onWake={remote.wake}
           />

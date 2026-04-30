@@ -49,6 +49,20 @@ export function useRemote() {
     [],
   )
 
+  const runCommand = useCallback(
+    async <T,>(task: () => Promise<T>, successText?: string) => {
+      try {
+        await task()
+        if (successText) {
+          setMessage({ tone: 'success', text: successText })
+        }
+      } catch (error) {
+        setMessage({ tone: 'error', text: getErrorText(error) })
+      }
+    },
+    [],
+  )
+
   useEffect(() => {
     let ignore = false
 
@@ -116,13 +130,13 @@ export function useRemote() {
   )
 
   const wake = useCallback(
-    () => run(remoteApi.wake, undefined, 'Wake command sent.'),
-    [run],
+    () => runCommand(remoteApi.wake, 'Wake command sent.'),
+    [runCommand],
   )
 
   const sendKey = useCallback(
-    (key: SamsungRemoteKey) => run(remoteApi.sendKey.bind(null, key)),
-    [run],
+    (key: SamsungRemoteKey) => runCommand(remoteApi.sendKey.bind(null, key)),
+    [runCommand],
   )
 
   return {
