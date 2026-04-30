@@ -208,6 +208,12 @@ button:focus-visible {
   gap: 14px;
 }
 
+.color-buttons {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, 58px);
+}
+
 .remote-button {
   align-items: center;
   background: #e2e8f0;
@@ -244,6 +250,43 @@ button:focus-visible {
 .remote-button-danger {
   background: #fee2e2;
   color: #991b1b;
+}
+
+.color-button {
+  color: #ffffff;
+}
+
+.color-button-red {
+  background: #dc2626;
+}
+
+.color-button-red:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.color-button-green {
+  background: #16a34a;
+}
+
+.color-button-green:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.color-button-yellow {
+  background: #facc15;
+  color: #422006;
+}
+
+.color-button-yellow:hover:not(:disabled) {
+  background: #eab308;
+}
+
+.color-button-blue {
+  background: #2563eb;
+}
+
+.color-button-blue:hover:not(:disabled) {
+  background: #1d4ed8;
 }
 
 .remote-button-wide {

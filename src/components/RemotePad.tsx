@@ -68,6 +68,41 @@ export function RemotePad({ disabled, onSendKey, onWake }: RemotePadProps) {
         </RemoteButton>
       </div>
 
+      <div className="color-buttons" aria-label="Color buttons">
+        <RemoteButton
+          className="color-button color-button-red"
+          disabled={disabled}
+          label="Red A"
+          onClick={() => send('KEY_RED')}
+        >
+          A
+        </RemoteButton>
+        <RemoteButton
+          className="color-button color-button-green"
+          disabled={disabled}
+          label="Green B"
+          onClick={() => send('KEY_GREEN')}
+        >
+          B
+        </RemoteButton>
+        <RemoteButton
+          className="color-button color-button-yellow"
+          disabled={disabled}
+          label="Yellow C"
+          onClick={() => send('KEY_YELLOW')}
+        >
+          C
+        </RemoteButton>
+        <RemoteButton
+          className="color-button color-button-blue"
+          disabled={disabled}
+          label="Blue D"
+          onClick={() => send('KEY_CYAN')}
+        >
+          D
+        </RemoteButton>
+      </div>
+
       <div className="remote-slabs">
         <RemoteButton disabled={disabled} label="Volume down" onClick={() => send('KEY_VOLDOWN')} variant="wide">
           <Volume1 aria-hidden="true" size={20} />
