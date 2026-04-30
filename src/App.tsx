@@ -20,6 +20,7 @@ function App() {
 
         <div className="workspace-grid">
           <ConnectionPanel
+            autoScanComplete={remote.autoScanComplete}
             busy={remote.busy}
             devices={remote.devices}
             status={remote.status}

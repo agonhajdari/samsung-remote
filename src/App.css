@@ -162,6 +162,13 @@ button:focus-visible {
   margin-top: 18px;
 }
 
+.scan-empty {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 18px 0 0;
+}
+
 .device-button {
   background: #f8fafc;
   border: 1px solid #cbd5e1;

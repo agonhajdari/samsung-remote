@@ -4,6 +4,7 @@ import { Cable, Power, Radar, Unplug } from 'lucide-react'
 import type { ConnectionInput, Device, RemoteStatus } from '../types/remote'
 
 type ConnectionPanelProps = {
+  autoScanComplete: boolean
   busy: boolean
   devices: Device[]
   status: RemoteStatus
@@ -13,6 +14,7 @@ type ConnectionPanelProps = {
 }
 
 export function ConnectionPanel({
+  autoScanComplete,
   busy,
   devices,
   status,
@@ -128,6 +130,8 @@ export function ConnectionPanel({
             </button>
           ))}
         </div>
+      ) : autoScanComplete ? (
+        <p className="scan-empty">No awake Samsung TVs found automatically.</p>
       ) : null}
     </section>
   )

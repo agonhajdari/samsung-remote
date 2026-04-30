@@ -19,6 +19,7 @@ const getErrorText = (error: unknown) =>
   error instanceof Error ? error.message : 'Unexpected error'
 
 export function useRemote() {
+  const [autoScanComplete, setAutoScanComplete] = useState(false)
   const [busy, setBusy] = useState(false)
   const [devices, setDevices] = useState<Device[]>([])
   const [message, setMessage] = useState<RemoteMessage | null>(null)
@@ -69,6 +70,30 @@ export function useRemote() {
     }
   }, [])
 
+  useEffect(() => {
+    let ignore = false
+
+    remoteApi
+      .discover()
+      .then(({ devices: discoveredDevices }) => {
+        if (!ignore) {
+          setDevices(discoveredDevices)
+        }
+      })
+      .catch(() => {
+        // Discovery is best-effort on load; manual scan reports errors.
+      })
+      .finally(() => {
+        if (!ignore) {
+          setAutoScanComplete(true)
+        }
+      })
+
+    return () => {
+      ignore = true
+    }
+  }, [])
+
   const connect = useCallback(
     (connection: ConnectionInput) =>
       run(remoteApi.connect.bind(null, connection), setStatus, 'TV connection saved. Accept the pairing prompt on the TV if it appears.'),
@@ -101,6 +126,7 @@ export function useRemote() {
   )
 
   return {
+    autoScanComplete,
     busy,
     connect,
     devices,
